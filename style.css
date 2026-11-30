@@ -38,6 +38,12 @@ body {
     overflow-x: hidden;
 }
 
+/* Visible keyboard focus (was missing: keyboard users had no focus indicator). */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
 /* ===== Background Animation ===== */
 .bg-animation {
     position: fixed;
@@ -263,6 +269,7 @@ h4 {
 
 .hero-cta {
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
     margin-bottom: 48px;
 }
@@ -878,5 +885,35 @@ h4 {
     .hero-stats {
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+    }
+
+    .footer-logo {
+        text-align: center;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
