@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+node_modules.zip
+
+# Environment / secrets — never commit real credentials
+.env
+.env.local
+.env.*.local
+
+# Logs and OS artefacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor / build output
+.vscode/
+dist/
+build/
